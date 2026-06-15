@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Transcrição de Sessão — Bolhas de Luz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fff5f7;
+  --surface: #ffffff;
+  --border: rgba(196,57,107,.15);
+  --border-hover: rgba(196,57,107,.3);
+  --gold: #c4396b;
+  --gold-light: #e8688a;
+  --gold-dim: rgba(196,57,107,.08);
+  --text: #2a1a22;
+  --text-dim: rgba(80,30,50,.5);
+  --red: #b84040;
+  --red-dim: rgba(184,64,64,.08);
+  --success: #2a7a60;
+  --success-bg: #e8f4f0;
+  --success-border: #b8ddd4;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: linear-gradient(135deg, #c0405a, #d4607a 60%, #e07a90);
+  box-shadow: 0 2px 20px rgba(180,60,90,.25);
+  padding: 0 1.5rem;
+}
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1.1rem 0;
+}
+.header-flame {
+  font-size: 22px;
+  animation: flicker 1.8s ease-in-out infinite alternate;
+  flex-shrink: 0;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: .01em;
+}
+.header-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .75rem;
+  color: rgba(255,255,255,.7);
+  margin-top: 1px;
+}
+
+/* ── PAGE ── */
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(180,60,90,.07);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  transition: transform .22s, box-shadow .22s;
+}
+.card-body { padding: 1.25rem 1.5rem; }
+
+.card-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+/* ── API KEY ── */
+.api-row { display: flex; gap: 10px; align-items: center; }
+.api-row input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .15s;
+}
+.api-row input:focus { border-color: var(--gold); }
+.api-row input::placeholder { color: var(--text-dim); font-style: italic; }
+.link-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: var(--gold);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: .8;
+  transition: opacity .1s;
+}
+.link-btn:hover { opacity: 1; text-decoration: underline; }
+.api-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ── DROP ZONE ── */
+.drop-zone {
+  border: 1.5px dashed var(--border-hover);
+  border-radius: 12px;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  margin-bottom: 1.25rem;
+  position: relative;
+  background: var(--surface);
+  box-shadow: 0 2px 16px rgba(180,60,90,.07);
+}
+.drop-zone:hover { background: var(--gold-dim); border-color: var(--gold); }
+.drop-zone.dragover { background: var(--gold-dim); border-color: var(--gold); }
+.drop-zone.has-file { border-style: solid; border-color: var(--success); }
+.drop-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.drop-icon { font-size: 32px; margin-bottom: 10px; animation: flicker 2.4s ease-in-out infinite alternate; }
+.drop-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.drop-sub { font-size: 12px; color: var(--text-dim); }
+.drop-filename {
+  font-size: 13px;
+  color: var(--success);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* ── CHIPS ── */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip {
+  font-family: 'Cinzel', serif;
+  font-size: 9.5px;
+  letter-spacing: .05em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all .12s;
+  text-transform: uppercase;
+}
+.chip:hover { border-color: var(--border-hover); color: var(--text); }
+.chip.active { background: var(--gold-dim); color: var(--gold); border-color: rgba(196,57,107,.35); }
+
+/* ── TEXTAREA ── */
+textarea {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 75px;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color .15s;
+}
+textarea:focus { border-color: var(--gold); }
+textarea::placeholder { color: var(--text-dim); font-style: italic; }
+
+/* ── ALERTS ── */
+.alert {
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  display: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.alert-danger { background: var(--red-dim); border: 1px solid rgba(184,64,64,.2); color: var(--red); }
+.alert-info   { background: var(--gold-dim); border: 1px solid var(--border); color: var(--gold); }
+
+/* ── BUTTON PRIMARY ── */
+.btn-primary {
+  width: 100%;
+  padding: 13px 24px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  background: var(--gold);
+  color: #fff;
+  transition: background .15s, transform .1s, box-shadow .15s;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 12px rgba(196,57,107,.2);
+}
+.btn-primary:hover:not(:disabled) { background: var(--gold-light); box-shadow: 0 4px 18px rgba(196,57,107,.3); }
+.btn-primary:active:not(:disabled) { transform: scale(0.985); }
+.btn-primary:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  height: 2px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: .75rem;
+  display: none;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #c4396b, #e8688a);
+  width: 0%;
+  transition: width .5s ease;
+}
+.status {
+  font-size: 13px;
+  color: var(--text-dim);
+  text-align: center;
+  min-height: 20px;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+/* ── SPINNER ── */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(196,57,107,.15);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* ── RESULT ── */
+.result-section { display: none; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.result-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn-sm {
+  font-family: 'Cinzel', serif;
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--border-hover);
+  background: transparent;
+  color: var(--text-dim);
+  transition: all .12s;
+}
+.btn-sm:hover { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+
+.result-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--text);
+  white-space: pre-wrap;
+  max-height: 500px;
+  overflow-y: auto;
+  box-shadow: 0 2px 16px rgba(180,60,90,.05);
+}
+.result-box::-webkit-scrollbar { width: 4px; }
+.result-box::-webkit-scrollbar-track { background: transparent; }
+.result-box::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 99px; }
+
+.meta-row { display: flex; gap: 1.25rem; margin-top: 10px; }
+.meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 7px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: .08em;
+  box-shadow: 0 4px 20px rgba(196,57,107,.15);
+  padding: 11px 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── ANIMATIONS ── */
+@keyframes flicker {
+  0%   { opacity: .85; transform: scale(1); }
+  100% { opacity: 1;   transform: scale(1.06); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn .35s ease both; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-flame">🕯️</div>
+    <div>
+      <div class="header-title">Bolhas de Luz · Transcrição de Sessão</div>
+      <div class="header-sub">AssemblyAI · português · terreiro</div>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- API Key -->
+  <div class="card">
+    <div class="card-body">
+      <div class="card-label">Chave de API — AssemblyAI</div>
+      <div class="api-row">
+        <input type="password" id="apiKey" placeholder="Cole sua chave aqui…" />
+        <a class="link-btn" href="https://www.assemblyai.com/dashboard/signup" target="_blank">↗ Criar conta grátis</a>
+      </div>
+      <p class="api-hint">assemblyai.com → Dashboard → API Keys · sem cartão de crédito</p>
+    </div>
+  </div>
+
+  <!-- Drop zone -->
+  <div class="drop-zone" id="dropZone">
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.webm,.mp4,.aac" />
+    <div class="drop-icon">🎙️</div>
+    <div class="drop-text">Arrasta o áudio da sessão</div>
+    <div class="drop-sub">MP3, WAV, M4A, OGG, FLAC, WEBM · qualquer tamanho</div>
+    <div class="drop-filename" id="fileName"></div>
+  </div>
+
+  <!-- Vocabulário -->
+  <div class="card">
+    <div class="card-body">
+      <div class="card-label">Vocabulário do terreiro</div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-id="umbanda">Umbanda</button>
+        <button class="chip active" data-id="quimbanda">Quimbanda</button>
+        <button class="chip active" data-id="exus">Exus e Pombagiras</button>
+        <button class="chip" data-id="preto">Preto Velho</button>
+        <button class="chip" data-id="orixas">Orixás</button>
+        <button class="chip" data-id="pontos">Pontos Cantados</button>
+        <button class="chip" data-id="yoruba">Iorubá / Quimbundo</button>
+      </div>
+      <textarea id="contextText" placeholder="Adiciona nomes das entidades e guias do teu terreiro…"></textarea>
+    </div>
+  </div>
+
+  <div class="alert alert-danger" id="errorBox"></div>
+  <div class="alert alert-info"   id="infoBox"></div>
+
+  <button class="btn-primary" id="btnTranscribe" disabled>Transcrever Sessão</button>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="status" id="statusMsg"></div>
+
+  <!-- Resultado -->
+  <div class="result-section fade-in" id="resultSection">
+    <hr class="divider" />
+    <div class="result-header">
+      <span class="result-label">Transcrição</span>
+      <div class="result-actions">
+        <button class="btn-sm" id="btnCopy">Copiar</button>
+        <button class="btn-sm" id="btnDownload">Baixar .txt</button>
+      </div>
+    </div>
+    <div class="result-box" id="resultBox"></div>
+    <div class="meta-row">
+      <span class="meta" id="metaDuration"></span>
+      <span class="meta" id="metaWords"></span>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const VOCAB = {
+  umbanda:   'Umbanda, terreiro, gira, sessão, incorporação, desenvolvimento, médium, Aruanda, ponto cantado, firmeza, defumação, pemba, quartinha, Mojubá',
+  quimbanda: 'Quimbanda, Exu, Pombagira, Kalunga, encruzilhada, Exu Mirim, Tranca Ruas, Maria Padilha, Sete Encruzilhadas',
+  exus:      'Exu Caveira, Exu das Almas, Maria Padilha, Dama da Noite, Rosa Caveira, Cigana, Exu Veludo, Marabô, Pomba Gira',
+  preto:     'Preto Velho, Pai José, Vovó Maria Conga, Pai Joaquim, Caboclo, Jurema, Boiadeiro, Marinheiro, Baiano',
+  orixas:    'Orixá, Oxossi, Ogum, Xangô, Iemanjá, Oxum, Oxalá, Iansã, Nanã, Omulu, Ossanin, Logunedé',
+  pontos:    'ponto cantado, ponto de Exu, ponto de Pombagira, saravá, Laroyê, salve, firmeza na gira',
+  yoruba:    'Laroyê, Saravá, Mojubá, Axé, Kalunga, Pemba, Aruanda, Orixá, irmão da esquerda, irmão da direita, Okê Arô'
+};
+
+let selectedFile = null;
+let transcriptionText = '';
+
+const $ = id => document.getElementById(id);
+
+function updateBtn() {
+  const key = $('apiKey').value.trim();
+  $('btnTranscribe').disabled = !(selectedFile && key.length > 10);
+}
+$('apiKey').addEventListener('input', updateBtn);
+
+function setFile(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const ok = ['mp3','wav','m4a','ogg','flac','webm','mp4','mpeg','mpga','aac'].includes(ext);
+  if (!ok) { showError('Formato não reconhecido. Use MP3, WAV, M4A, OGG, FLAC ou WEBM.'); return; }
+  selectedFile = file;
+  const mb = (file.size / 1024 / 1024).toFixed(1);
+  $('fileName').textContent = file.name + ' (' + mb + ' MB)';
+  $('dropZone').classList.add('has-file');
+  hideError(); hideInfo();
+  updateBtn();
+}
+
+$('fileInput').addEventListener('change', e => { if (e.target.files[0]) setFile(e.target.files[0]); });
+$('dropZone').addEventListener('dragover', e => { e.preventDefault(); $('dropZone').classList.add('dragover'); });
+$('dropZone').addEventListener('dragleave', () => $('dropZone').classList.remove('dragover'));
+$('dropZone').addEventListener('drop', e => {
+  e.preventDefault(); $('dropZone').classList.remove('dragover');
+  if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+});
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => { chip.classList.toggle('active'); rebuildContext(); });
+});
+function rebuildContext() {
+  const active = Array.from(document.querySelectorAll('.chip.active')).map(c => c.dataset.id);
+  $('contextText').value = active.map(id => VOCAB[id]).filter(Boolean).join(', ');
+}
+rebuildContext();
+
+function showError(msg) { $('errorBox').innerHTML = msg; $('errorBox').style.display = 'block'; }
+function hideError() { $('errorBox').style.display = 'none'; }
+function showInfo(msg)  { $('infoBox').innerHTML  = msg; $('infoBox').style.display  = 'block'; }
+function hideInfo()  { $('infoBox').style.display  = 'none'; }
+
+function setProgress(pct) { $('progressBar').style.width = pct + '%'; }
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+$('btnTranscribe').addEventListener('click', async () => {
+  const apiKey = $('apiKey').value.trim();
+  if (!apiKey || !selectedFile) return;
+
+  hideError(); hideInfo();
+  $('btnTranscribe').disabled = true;
+  $('resultSection').style.display = 'none';
+  $('progressWrap').style.display = 'block';
+  setProgress(5);
+
+  const t0 = Date.now();
+
+  try {
+    $('statusMsg').innerHTML = '<span class="spinner"></span> Enviando áudio…';
+    setProgress(15);
+
+    const uploadRes = await fetch('https://api.assemblyai.com/v2/upload', {
+      method: 'POST',
+      headers: { 'Authorization': apiKey, 'Content-Type': 'application/octet-stream' },
+      body: selectedFile
+    });
+
+    if (!uploadRes.ok) {
+      const err = await uploadRes.json().catch(() => ({}));
+      if (uploadRes.status === 401) throw new Error('Chave inválida. Verifica em assemblyai.com/dashboard.');
+      throw new Error(err.error || 'Erro no envio: ' + uploadRes.status);
+    }
+
+    const { upload_url } = await uploadRes.json();
+    setProgress(35);
+    $('statusMsg').innerHTML = '<span class="spinner"></span> Iniciando transcrição…';
+
+    const ctx = $('contextText').value.trim();
+    const body = {
+      audio_url: upload_url,
+      language_code: 'pt',
+      punctuate: true,
+      format_text: true,
+    };
+    if (ctx) {
+      body.word_boost = ctx.split(',').map(s => s.trim()).filter(Boolean).slice(0, 1000);
+      body.boost_param = 'high';
+    }
+
+    const submitRes = await fetch('https://api.assemblyai.com/v2/transcript', {
+      method: 'POST',
+      headers: { 'Authorization': apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!submitRes.ok) {
+      const err = await submitRes.json().catch(() => ({}));
+      throw new Error(err.error || 'Erro ao iniciar: ' + submitRes.status);
+    }
+    const { id } = await submitRes.json();
+    setProgress(45);
+
+    $('statusMsg').innerHTML = '<span class="spinner"></span> Transcrevendo… sessões longas podem levar alguns minutos';
+
+    let attempts = 0;
+    while (attempts < 200) {
+      await new Promise(r => setTimeout(r, 3000));
+      attempts++;
+
+      const pollRes = await fetch('https://api.assemblyai.com/v2/transcript/' + id, {
+        headers: { 'Authorization': apiKey }
+      });
+      if (!pollRes.ok) continue;
+
+      const data = await pollRes.json();
+      const elapsed = (Date.now() - t0) / 1000;
+      setProgress(Math.min(45 + (elapsed / 200) * 50, 93));
+
+      if (data.status === 'completed') {
+        transcriptionText = data.text || '';
+        setProgress(100);
+
+        if (!transcriptionText) {
+          throw new Error('Transcrição vazia — o áudio pode ser apenas música ou tambor sem fala.');
+        }
+
+        const elapsedFinal = ((Date.now() - t0) / 1000).toFixed(1);
+        const words = transcriptionText.trim().split(/\s+/).filter(Boolean).length;
+
+        $('resultBox').textContent = transcriptionText;
+        $('metaDuration').textContent = 'processado em ' + elapsedFinal + 's';
+        $('metaWords').textContent = '~' + words + ' palavras';
+        $('resultSection').style.display = 'block';
+        $('statusMsg').textContent = '';
+        showToast('Transcrição concluída ✓');
+        return;
+      }
+
+      if (data.status === 'error') {
+        throw new Error('Erro do modelo: ' + (data.error || 'desconhecido'));
+      }
+
+      const sec = Math.floor(elapsed);
+      $('statusMsg').innerHTML = '<span class="spinner"></span> Transcrevendo… ' + sec + 's';
+    }
+
+    throw new Error('Tempo limite excedido. Tenta com um áudio mais curto.');
+
+  } catch (e) {
+    showError('<strong>Erro:</strong> ' + e.message);
+    $('statusMsg').textContent = '';
+    $('progressWrap').style.display = 'none';
+  } finally {
+    updateBtn();
+  }
+});
+
+$('btnCopy').addEventListener('click', () => {
+  navigator.clipboard.writeText(transcriptionText).then(() => showToast('Texto copiado ✓'));
+});
+
+$('btnDownload').addEventListener('click', () => {
+  const blob = new Blob([transcriptionText], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (selectedFile ? selectedFile.name.replace(/\.[^.]+$/, '') : 'sessao') + '_transcricao.txt';
+  a.click();
+});
+</script>
+</body>
+</html>
