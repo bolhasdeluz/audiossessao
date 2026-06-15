@@ -167,6 +167,47 @@ textarea::placeholder{color:var(--text-dim);font-style:italic;}
 .toast{position:fixed;bottom:2rem;right:1.5rem;background:var(--surface);border:1px solid var(--gold);color:var(--gold);border-radius:7px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.08em;box-shadow:0 4px 20px rgba(196,57,107,.15);padding:11px 18px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:100;}
 .toast.show{opacity:1;transform:translateY(0);}
 
+/* ═══ SESSÕES SALVAS ═══ */
+.sessions-empty{font-size:13px;color:var(--text-dim);font-style:italic;padding:8px 0;}
+.session-list{display:flex;flex-direction:column;gap:8px;}
+.session-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);transition:border-color .12s;}
+.session-item:hover{border-color:var(--border-h);}
+.session-info{flex:1;min-width:0;}
+.session-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.session-meta{font-size:11px;color:var(--text-dim);margin-top:1px;}
+.btn-load{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:6px;cursor:pointer;border:none;background:var(--gold);color:#fff;transition:opacity .12s;white-space:nowrap;}
+.btn-load:hover{opacity:.85;}
+.btn-del{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:6px;cursor:pointer;border:1px solid rgba(184,64,64,.25);background:transparent;color:var(--red);transition:all .12s;white-space:nowrap;}
+.btn-del:hover{background:var(--red-dim);}
+.save-row{display:flex;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.save-row input{flex:1;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;outline:none;transition:border-color .15s;}
+.save-row input:focus{border-color:var(--gold);}
+.save-row input::placeholder{color:var(--text-dim);}
+.btn-save{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:8px 16px;border-radius:6px;cursor:pointer;border:none;background:var(--gold);color:#fff;white-space:nowrap;transition:opacity .12s;}
+.btn-save:hover:not(:disabled){opacity:.85;}
+.btn-save:disabled{opacity:.35;cursor:not-allowed;}
+
+
+/* ═══ SESSÕES SALVAS ═══ */
+.sessions-empty{font-size:13px;color:var(--text-dim);font-style:italic;padding:8px 0;}
+.session-list{display:flex;flex-direction:column;gap:8px;}
+.session-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);transition:border-color .12s;}
+.session-item:hover{border-color:var(--border-h);}
+.session-info{flex:1;min-width:0;}
+.session-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.session-meta{font-size:11px;color:var(--text-dim);margin-top:1px;}
+.btn-load{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:6px;cursor:pointer;border:none;background:var(--gold);color:#fff;transition:opacity .12s;white-space:nowrap;}
+.btn-load:hover{opacity:.85;}
+.btn-del{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:6px;cursor:pointer;border:1px solid rgba(184,64,64,.25);background:transparent;color:var(--red);transition:all .12s;white-space:nowrap;}
+.btn-del:hover{background:var(--red-dim);}
+.save-row{display:flex;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.save-row input{flex:1;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;outline:none;transition:border-color .15s;}
+.save-row input:focus{border-color:var(--gold);}
+.save-row input::placeholder{color:var(--text-dim);}
+.btn-save{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:8px 16px;border-radius:6px;cursor:pointer;border:none;background:var(--gold);color:#fff;white-space:nowrap;transition:opacity .12s;}
+.btn-save:hover:not(:disabled){opacity:.85;}
+.btn-save:disabled{opacity:.35;cursor:not-allowed;}
+
 @keyframes flicker{0%{opacity:.85;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -186,6 +227,31 @@ textarea::placeholder{color:var(--text-dim);font-style:italic;}
 </header>
 
 <div class="page">
+
+  <!-- SESSÕES SALVAS -->
+  <div class="card" id="sessionsCard">
+    <div class="card-body">
+      <div class="card-label">Sessões salvas</div>
+      <div id="sessionList"><div class="sessions-empty">Nenhuma sessão salva ainda.</div></div>
+      <div class="save-row" id="saveRow" style="display:none">
+        <input type="text" id="sessionName" placeholder="Nome da sessão (ex: Gira de Exu — Jun 2025)"/>
+        <button class="btn-save" id="btnSave">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SESSÕES SALVAS -->
+  <div class="card" id="sessionsCard">
+    <div class="card-body">
+      <div class="card-label">Sessões salvas</div>
+      <div id="sessionList"><div class="sessions-empty">Nenhuma sessão salva ainda. Transcreve e salva aqui.</div></div>
+      <div class="save-row" id="saveRow" style="display:none">
+        <input type="text" id="sessionName" placeholder="Nome da sessão (ex: Gira de Exu — Jun 2025)"/>
+        <button class="btn-save" id="btnSave">Salvar sessão</button>
+      </div>
+    </div>
+  </div>
 
   <!-- PROVEDOR -->
   <div class="card">
@@ -432,6 +498,7 @@ function finalizeWords(words, t0){
   renderTranscript();
   $('playerSection').style.display='block';
   $('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
+  showSaveRow();
 }
 
 // ── DEEPGRAM ──
@@ -733,6 +800,76 @@ function downloadFile(content,name,type){
   a.download=name;
   a.click();
 }
+
+// ═══ SESSÕES SALVAS ═══
+const STORE_KEY='bolhasdeluz_sessions';
+function getSessions(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'[]');}catch{return [];}}
+function saveSessions(list){localStorage.setItem(STORE_KEY,JSON.stringify(list));}
+
+function renderSessionList(){
+  const list=getSessions();
+  const el=$('sessionList');
+  if(!list.length){el.innerHTML='<div class="sessions-empty">Nenhuma sessão salva ainda. Transcreve e salva aqui.</div>';return;}
+  el.innerHTML='<div class="session-list">'+list.map((s,i)=>`
+    <div class="session-item">
+      <div class="session-info">
+        <div class="session-name">${s.name}</div>
+        <div class="session-meta">${s.prov} · ${s.words} palavras · ${s.date}</div>
+      </div>
+      <button class="btn-load" data-idx="${i}">Carregar</button>
+      <button class="btn-del" data-idx="${i}">Excluir</button>
+    </div>`).join('')+'</div>';
+  el.querySelectorAll('.btn-load').forEach(btn=>btn.addEventListener('click',()=>loadSession(parseInt(btn.dataset.idx))));
+  el.querySelectorAll('.btn-del').forEach(btn=>btn.addEventListener('click',()=>deleteSession(parseInt(btn.dataset.idx))));
+}
+
+function saveCurrentSession(){
+  const name=$('sessionName').value.trim();
+  if(!name||!wordsData.length)return;
+  const list=getSessions();
+  const entry={name,prov:PROVIDERS[selectedProv]?.label||selectedProv,words:wordsData.length,date:new Date().toLocaleDateString('pt-BR'),filename:selectedFile?selectedFile.name:'',data:wordsData};
+  const existing=list.findIndex(s=>s.name===name);
+  if(existing>=0)list[existing]=entry; else list.unshift(entry);
+  try{saveSessions(list);renderSessionList();$('sessionName').value='';showToast('Sessão "'+name+'" salva ✓');}
+  catch(e){showToast('Erro ao salvar — localStorage pode estar cheio');}
+}
+
+function loadSession(idx){
+  const list=getSessions();const s=list[idx];if(!s)return;
+  wordsData=s.data;
+  fullText=wordsData.map(w=>w.word).join(' ');
+  selectedProv=Object.keys(PROVIDERS).find(k=>PROVIDERS[k].label===s.prov)||'deepgram';
+  $('metaDuration').textContent='carregada do cache';
+  $('metaWords').textContent='~'+wordsData.length+' palavras';
+  $('metaProv').textContent=s.prov;
+  $('playerFilename').textContent=s.filename||s.name;
+  renderTranscript();
+  $('playerSection').style.display='block';
+  $('saveRow').style.display='flex';
+  $('sessionName').value=s.name;
+  $('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
+  showToast('Sessão "'+s.name+'" carregada ✓');
+  $('statusMsg').textContent='Transcrição restaurada — carrega o áudio acima para sincronizar o player.';
+  $('statusMsg').style.display='block';
+}
+
+function deleteSession(idx){
+  const list=getSessions();const name=list[idx]?.name||'sessão';
+  list.splice(idx,1);saveSessions(list);renderSessionList();showToast('"'+name+'" excluída');
+}
+
+function showSaveRow(){
+  $('saveRow').style.display='flex';
+  if(!$('sessionName').value){
+    const d=new Date();
+    $('sessionName').value='Sessão '+d.toLocaleDateString('pt-BR');
+  }
+}
+
+$('btnSave').addEventListener('click',saveCurrentSession);
+$('sessionName').addEventListener('keydown',e=>{if(e.key==='Enter')saveCurrentSession();});
+renderSessionList();
+
 </script>
 </body>
 </html>
