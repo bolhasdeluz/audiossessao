@@ -1,181 +1,176 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Transcrição de Sessão — Bolhas de Luz</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg:#fff5f7; --surface:#ffffff;
-  --border:rgba(196,57,107,.15); --border-h:rgba(196,57,107,.3);
-  --gold:#c4396b; --gold-l:#e8688a; --gold-dim:rgba(196,57,107,.08);
-  --text:#2a1a22; --text-dim:rgba(80,30,50,.5);
-  --red:#b84040; --red-dim:rgba(184,64,64,.08);
-  --ok:#2a7a60; --ok-bg:#e8f4f0; --ok-b:#b8ddd4;
-  --paid:#7a4a00; --paid-bg:#fffbe8; --paid-b:#e8d880;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#fff5f7;--surface:#fff;
+  --border:rgba(196,57,107,.15);--border-h:rgba(196,57,107,.3);
+  --gold:#c4396b;--gold-l:#e8688a;--gold-dim:rgba(196,57,107,.08);
+  --text:#2a1a22;--text-dim:rgba(80,30,50,.5);
+  --red:#b84040;--red-dim:rgba(184,64,64,.08);
+  --ok:#2a7a60;--ok-bg:#e8f4f0;--ok-b:#b8ddd4;
+  --sel-bg:rgba(196,57,107,.13);--sel-border:#c4396b;
+  --active-word:#c4396b;
 }
-body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; font-size:15px; line-height:1.6; min-height:100vh; }
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;min-height:100vh;}
 
-.site-header { background:linear-gradient(135deg,#c0405a,#d4607a 60%,#e07a90); box-shadow:0 2px 20px rgba(180,60,90,.25); padding:0 1.5rem; }
-.header-inner { max-width:720px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:1.1rem 0; }
-.header-flame { font-size:22px; animation:flicker 1.8s ease-in-out infinite alternate; flex-shrink:0; }
-.header-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:600; color:#fff; }
-.header-sub { font-size:.75rem; color:rgba(255,255,255,.7); margin-top:1px; }
+/* HEADER */
+.site-header{background:linear-gradient(135deg,#c0405a,#d4607a 60%,#e07a90);box-shadow:0 2px 20px rgba(180,60,90,.25);padding:0 1.5rem;}
+.header-inner{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:1.1rem 0;}
+.header-flame{font-size:22px;animation:flicker 1.8s ease-in-out infinite alternate;flex-shrink:0;}
+.header-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:#fff;}
+.header-sub{font-size:.75rem;color:rgba(255,255,255,.7);margin-top:1px;}
 
-.page { max-width:720px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+.page{max-width:780px;margin:0 auto;padding:2rem 1.5rem 4rem;}
 
-.card { background:var(--surface); border-radius:12px; box-shadow:0 2px 16px rgba(180,60,90,.07); margin-bottom:1.25rem; overflow:hidden; }
-.card-body { padding:1.25rem 1.5rem; }
-.card-label { font-family:'Cinzel',serif; font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px; }
+/* CARD */
+.card{background:var(--surface);border-radius:12px;box-shadow:0 2px 16px rgba(180,60,90,.07);margin-bottom:1.25rem;overflow:hidden;}
+.card-body{padding:1.25rem 1.5rem;}
+.card-label{font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;}
 
-/* SECTION HEADERS */
-.section-head {
-  font-family:'Cinzel',serif; font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--text-dim); padding:6px 0 8px; margin-bottom:8px; border-bottom:1px solid var(--border);
-  display:flex; align-items:center; gap:8px;
-}
-.section-head span { display:inline-block; width:6px; height:6px; border-radius:50%; }
-.dot-free { background:var(--ok); }
-.dot-paid { background:var(--paid); }
+/* SECTION HEADS */
+.section-head{font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);padding:6px 0 8px;margin-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.section-head span{display:inline-block;width:6px;height:6px;border-radius:50%;}
+.dot-free{background:var(--ok);}
+.dot-credits{background:#8c6a00;}
 
 /* PROVIDER GRID */
-.provider-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(195px,1fr)); gap:10px; margin-bottom:10px; }
-.provider-btn {
-  border:1.5px solid var(--border); border-radius:10px; padding:12px 14px;
-  background:transparent; cursor:pointer; text-align:left; transition:all .15s; position:relative;
-}
-.provider-btn:hover { border-color:var(--border-h); background:var(--gold-dim); }
-.provider-btn.selected { border-color:var(--gold); background:var(--gold-dim); box-shadow:0 0 0 1px var(--gold); }
-.prov-name { font-family:'Cinzel',serif; font-size:10.5px; font-weight:700; letter-spacing:.07em; color:var(--text); text-transform:uppercase; margin-bottom:3px; }
-.prov-desc { font-size:11.5px; color:var(--text-dim); line-height:1.4; }
-.prov-check { position:absolute; top:9px; right:10px; color:var(--gold); font-size:13px; display:none; }
-.provider-btn.selected .prov-check { display:block; }
-.prov-link { font-size:11px; color:var(--gold); text-decoration:none; display:inline-block; margin-top:5px; }
-.prov-link:hover { text-decoration:underline; }
+.provider-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:10px;}
+.provider-btn{border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;background:transparent;cursor:pointer;text-align:left;transition:all .15s;position:relative;}
+.provider-btn:hover{border-color:var(--border-h);background:var(--gold-dim);}
+.provider-btn.selected{border-color:var(--gold);background:var(--gold-dim);box-shadow:0 0 0 1px var(--gold);}
+.prov-name{font-family:'Cinzel',serif;font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--text);text-transform:uppercase;margin-bottom:3px;}
+.prov-desc{font-size:11.5px;color:var(--text-dim);line-height:1.4;}
+.prov-check{position:absolute;top:9px;right:10px;color:var(--gold);font-size:13px;display:none;}
+.provider-btn.selected .prov-check{display:block;}
+.prov-link{font-size:11px;color:var(--gold);text-decoration:none;display:inline-block;margin-top:5px;}
+.prov-link:hover{text-decoration:underline;}
+.prov-tag{display:inline-block;margin-top:5px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:20px;}
+.tag-free{background:var(--ok-bg);border:1px solid var(--ok-b);color:var(--ok);}
+.tag-credits{background:#fffbe8;border:1px solid #e8d880;color:#8c6a00;}
+.tag-paid{background:rgba(120,60,180,.07);border:1px solid rgba(120,60,180,.2);color:#6030a0;}
 
-.prov-tag {
-  display:inline-block; margin-top:5px;
-  font-family:'Cinzel',serif; font-size:9px; letter-spacing:.04em; text-transform:uppercase;
-  padding:2px 8px; border-radius:20px;
-}
-.tag-free    { background:var(--ok-bg);   border:1px solid var(--ok-b);   color:var(--ok); }
-.tag-credits { background:#fffbe8;         border:1px solid #e8d880;       color:#8c6a00; }
-.tag-paid    { background:rgba(120,60,180,.07); border:1px solid rgba(120,60,180,.2); color:#6030a0; }
+/* KEY */
+.key-wrap{display:none;margin-top:14px;}
+.key-wrap.visible{display:block;}
+.api-row{display:flex;gap:10px;align-items:center;}
+.api-row input{flex:1;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Crimson Pro',serif;font-size:15px;padding:10px 12px;outline:none;transition:border-color .15s;}
+.api-row input:focus{border-color:var(--gold);}
+.api-row input::placeholder{color:var(--text-dim);font-style:italic;}
+.api-hint{font-size:12px;color:var(--text-dim);margin-top:7px;font-style:italic;line-height:1.5;}
 
-/* KEY AREA */
-.key-wrap { display:none; margin-top:14px; }
-.key-wrap.visible { display:block; }
-.api-row { display:flex; gap:10px; align-items:center; }
-.api-row input {
-  flex:1; background:transparent; border:1px solid var(--border); border-radius:6px;
-  color:var(--text); font-family:'Crimson Pro',serif; font-size:15px; padding:10px 12px;
-  outline:none; transition:border-color .15s;
-}
-.api-row input:focus { border-color:var(--gold); }
-.api-row input::placeholder { color:var(--text-dim); font-style:italic; }
-.api-hint { font-size:12px; color:var(--text-dim); margin-top:7px; font-style:italic; line-height:1.5; }
-
-/* EXTRA FIELD (Azure region / Google project) */
-.extra-row { display:flex; gap:10px; align-items:center; margin-top:8px; }
-.extra-row input {
-  flex:1; background:transparent; border:1px solid var(--border); border-radius:6px;
-  color:var(--text); font-family:'DM Sans',sans-serif; font-size:13px; padding:8px 12px;
-  outline:none; transition:border-color .15s;
-}
-.extra-row input:focus { border-color:var(--gold); }
-.extra-row input::placeholder { color:var(--text-dim); }
-.extra-label { font-size:12px; color:var(--text-dim); white-space:nowrap; }
-
-/* DROP ZONE */
-.drop-zone {
-  border:1.5px dashed var(--border-h); border-radius:12px; padding:2rem 1.5rem;
-  text-align:center; cursor:pointer; transition:background .15s,border-color .15s;
-  margin-bottom:1.25rem; position:relative; background:var(--surface);
-  box-shadow:0 2px 16px rgba(180,60,90,.07);
-}
-.drop-zone:hover { background:var(--gold-dim); border-color:var(--gold); }
-.drop-zone.dragover { background:var(--gold-dim); border-color:var(--gold); }
-.drop-zone.has-file { border-style:solid; border-color:var(--ok); }
-.drop-zone input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
-.drop-icon { font-size:30px; margin-bottom:10px; animation:flicker 2.4s ease-in-out infinite alternate; }
-.drop-text { font-family:'Playfair Display',serif; font-size:1rem; font-weight:600; color:var(--text); margin-bottom:4px; }
-.drop-sub { font-size:12px; color:var(--text-dim); }
-.drop-filename { font-size:13px; color:var(--ok); margin-top:8px; font-weight:500; }
+/* DROP */
+.drop-zone{border:1.5px dashed var(--border-h);border-radius:12px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:background .15s,border-color .15s;margin-bottom:1.25rem;position:relative;background:var(--surface);box-shadow:0 2px 16px rgba(180,60,90,.07);}
+.drop-zone:hover{background:var(--gold-dim);border-color:var(--gold);}
+.drop-zone.dragover{background:var(--gold-dim);border-color:var(--gold);}
+.drop-zone.has-file{border-style:solid;border-color:var(--ok);}
+.drop-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.drop-icon{font-size:30px;margin-bottom:10px;animation:flicker 2.4s ease-in-out infinite alternate;}
+.drop-text{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.drop-sub{font-size:12px;color:var(--text-dim);}
+.drop-filename{font-size:13px;color:var(--ok);margin-top:8px;font-weight:500;}
 
 /* CHIPS */
-.chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.chip {
-  font-family:'Cinzel',serif; font-size:9.5px; letter-spacing:.05em; padding:4px 12px;
-  border-radius:20px; border:1px solid var(--border); background:transparent;
-  color:var(--text-dim); cursor:pointer; transition:all .12s; text-transform:uppercase;
-}
-.chip:hover { border-color:var(--border-h); color:var(--text); }
-.chip.active { background:var(--gold-dim); color:var(--gold); border-color:rgba(196,57,107,.35); }
-textarea {
-  width:100%; background:transparent; border:1px solid var(--border); border-radius:6px;
-  color:var(--text); font-family:'Crimson Pro',serif; font-size:15px;
-  padding:10px 12px; resize:vertical; min-height:70px; line-height:1.6;
-  outline:none; transition:border-color .15s;
-}
-textarea:focus { border-color:var(--gold); }
-textarea::placeholder { color:var(--text-dim); font-style:italic; }
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.chip{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.05em;padding:4px 12px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-dim);cursor:pointer;transition:all .12s;text-transform:uppercase;}
+.chip:hover{border-color:var(--border-h);color:var(--text);}
+.chip.active{background:var(--gold-dim);color:var(--gold);border-color:rgba(196,57,107,.35);}
+textarea{width:100%;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Crimson Pro',serif;font-size:15px;padding:10px 12px;resize:vertical;min-height:70px;line-height:1.6;outline:none;transition:border-color .15s;}
+textarea:focus{border-color:var(--gold);}
+textarea::placeholder{color:var(--text-dim);font-style:italic;}
 
-.alert { border-radius:8px; padding:.75rem 1rem; font-size:13px; line-height:1.5; margin-bottom:1rem; display:none; }
-.alert-danger { background:var(--red-dim); border:1px solid rgba(184,64,64,.2); color:var(--red); }
-.alert-info   { background:var(--gold-dim); border:1px solid var(--border); color:var(--gold); }
+/* ALERTS */
+.alert{border-radius:8px;padding:.75rem 1rem;font-size:13px;line-height:1.5;margin-bottom:1rem;display:none;}
+.alert-danger{background:var(--red-dim);border:1px solid rgba(184,64,64,.2);color:var(--red);}
 
-.btn-primary {
-  width:100%; padding:13px 24px; font-family:'Cinzel',serif; font-size:11px; font-weight:700;
-  letter-spacing:.08em; text-transform:uppercase; border-radius:8px; cursor:pointer; border:none;
-  background:var(--gold); color:#fff; transition:background .15s,transform .1s,box-shadow .15s;
-  margin-bottom:1.25rem; box-shadow:0 2px 12px rgba(196,57,107,.2);
-}
-.btn-primary:hover:not(:disabled) { background:var(--gold-l); box-shadow:0 4px 18px rgba(196,57,107,.3); }
-.btn-primary:active:not(:disabled) { transform:scale(0.985); }
-.btn-primary:disabled { opacity:.35; cursor:not-allowed; box-shadow:none; }
+/* BTN */
+.btn-primary{width:100%;padding:13px 24px;font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:8px;cursor:pointer;border:none;background:var(--gold);color:#fff;transition:background .15s,transform .1s,box-shadow .15s;margin-bottom:1.25rem;box-shadow:0 2px 12px rgba(196,57,107,.2);}
+.btn-primary:hover:not(:disabled){background:var(--gold-l);box-shadow:0 4px 18px rgba(196,57,107,.3);}
+.btn-primary:active:not(:disabled){transform:scale(0.985);}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;}
 
-.progress-wrap { height:2px; background:var(--border); border-radius:99px; overflow:hidden; margin-bottom:.75rem; display:none; }
-.progress-bar { height:100%; background:linear-gradient(90deg,#c4396b,#e8688a); width:0%; transition:width .5s ease; }
-.status { font-size:13px; color:var(--text-dim); text-align:center; min-height:20px; margin-bottom:1rem; font-style:italic; }
-.spinner { display:inline-block; width:14px; height:14px; border:2px solid rgba(196,57,107,.15); border-top-color:var(--gold); border-radius:50%; animation:spin .8s linear infinite; vertical-align:middle; margin-right:6px; }
+/* PROGRESS */
+.progress-wrap{height:2px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:.75rem;display:none;}
+.progress-bar{height:100%;background:linear-gradient(90deg,#c4396b,#e8688a);width:0%;transition:width .5s ease;}
+.status{font-size:13px;color:var(--text-dim);text-align:center;min-height:20px;margin-bottom:1rem;font-style:italic;}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(196,57,107,.15);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:6px;}
 
-.result-section { display:none; }
-.divider { border:none; border-top:1px solid var(--border); margin:1.5rem 0; }
-.result-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
-.result-label { font-family:'Cinzel',serif; font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); }
-.result-actions { display:flex; gap:8px; flex-wrap:wrap; }
-.btn-sm {
-  font-family:'Cinzel',serif; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase;
-  padding:6px 14px; border-radius:6px; cursor:pointer; border:1px solid var(--border-h);
-  background:transparent; color:var(--text-dim); transition:all .12s;
-}
-.btn-sm:hover { background:var(--gold-dim); color:var(--gold); border-color:var(--gold); }
-.result-box {
-  background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem;
-  font-family:'Crimson Pro',serif; font-size:16px; line-height:1.85; color:var(--text);
-  white-space:pre-wrap; max-height:500px; overflow-y:auto; box-shadow:0 2px 16px rgba(180,60,90,.05);
-}
-.result-box::-webkit-scrollbar { width:4px; }
-.result-box::-webkit-scrollbar-thumb { background:var(--border-h); border-radius:99px; }
-.meta-row { display:flex; gap:1.25rem; margin-top:10px; flex-wrap:wrap; }
-.meta { font-size:12px; color:var(--text-dim); font-style:italic; }
+/* ═══ PLAYER ═══ */
+.player-section{display:none;}
+.player-card{background:linear-gradient(135deg,#fff0f4,#fde8ed);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.25rem;box-shadow:0 2px 16px rgba(180,60,90,.07);}
+.player-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.btn-play{width:44px;height:44px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,transform .1s;box-shadow:0 2px 10px rgba(196,57,107,.3);}
+.btn-play:hover{background:var(--gold-l);}
+.btn-play:active{transform:scale(0.94);}
+.play-icon{color:#fff;font-size:16px;margin-left:2px;}
+.pause-icon{color:#fff;font-size:16px;display:none;}
+.player-info{flex:1;min-width:0;}
+.player-filename{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.player-time{font-size:12px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
+.progress-audio-wrap{position:relative;height:4px;background:var(--border);border-radius:99px;cursor:pointer;margin-bottom:0;}
+.progress-audio-fill{height:100%;background:linear-gradient(90deg,#c4396b,#e8688a);border-radius:99px;width:0%;pointer-events:none;}
+.progress-audio-thumb{position:absolute;top:50%;width:14px;height:14px;background:var(--gold);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 4px rgba(196,57,107,.4);}
 
-.toast {
-  position:fixed; bottom:2rem; right:1.5rem; background:var(--surface);
-  border:1px solid var(--gold); color:var(--gold); border-radius:7px;
-  font-family:'Cinzel',serif; font-size:11px; letter-spacing:.08em;
-  box-shadow:0 4px 20px rgba(196,57,107,.15); padding:11px 18px;
-  opacity:0; transform:translateY(8px); transition:opacity .2s,transform .2s;
-  pointer-events:none; z-index:100;
-}
-.toast.show { opacity:1; transform:translateY(0); }
+/* ═══ TRANSCRIPT ═══ */
+.transcript-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.transcript-label{font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);}
+.transcript-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-sm{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:6px;cursor:pointer;border:1px solid var(--border-h);background:transparent;color:var(--text-dim);transition:all .12s;}
+.btn-sm:hover{background:var(--gold-dim);color:var(--gold);border-color:var(--gold);}
+.btn-sm.active-mode{background:var(--gold-dim);color:var(--gold);border-color:var(--gold);}
 
-@keyframes flicker { 0%{opacity:.85;transform:scale(1)} 100%{opacity:1;transform:scale(1.06)} }
-@keyframes spin { to{transform:rotate(360deg)} }
-@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-.fade-in { animation:fadeIn .35s ease both; }
+/* SEARCH */
+.search-bar{display:flex;gap:8px;margin-bottom:12px;}
+.search-bar input{flex:1;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;outline:none;transition:border-color .15s;}
+.search-bar input:focus{border-color:var(--gold);}
+.search-bar input::placeholder{color:var(--text-dim);}
+.search-count{font-size:12px;color:var(--text-dim);align-self:center;white-space:nowrap;}
+
+/* TRANSCRIPT BOX */
+.transcript-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;font-family:'Crimson Pro',serif;font-size:16px;line-height:2;color:var(--text);max-height:460px;overflow-y:auto;box-shadow:0 2px 16px rgba(180,60,90,.05);position:relative;}
+.transcript-box::-webkit-scrollbar{width:4px;}
+.transcript-box::-webkit-scrollbar-thumb{background:var(--border-h);border-radius:99px;}
+
+/* WORDS */
+.word{cursor:pointer;border-radius:3px;padding:1px 0;transition:background .08s;display:inline;}
+.word:hover{background:var(--gold-dim);}
+.word.active{color:var(--active-word);font-weight:600;}
+.word.highlight{background:#fde8ed;border-radius:3px;}
+.word.in-selection{background:var(--sel-bg);}
+
+/* TIMESTAMP BADGE */
+.ts-badge{display:inline-block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.06em;color:var(--text-dim);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;margin-right:4px;cursor:pointer;vertical-align:middle;transition:all .12s;}
+.ts-badge:hover{border-color:var(--gold);color:var(--gold);}
+
+/* SELECTION PANEL */
+.selection-panel{display:none;background:var(--ok-bg);border:1px solid var(--ok-b);border-radius:10px;padding:1rem 1.25rem;margin-top:12px;}
+.selection-panel.visible{display:block;}
+.sel-label{font-family:'Cinzel',serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-bottom:8px;}
+.sel-text{font-family:'Crimson Pro',serif;font-size:15px;line-height:1.7;color:var(--text);background:var(--surface);border:1px solid var(--ok-b);border-radius:8px;padding:12px 14px;margin-bottom:10px;white-space:pre-wrap;max-height:160px;overflow-y:auto;}
+.sel-meta{font-size:12px;color:var(--ok);margin-bottom:10px;font-style:italic;}
+.sel-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-ok{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:6px;cursor:pointer;border:none;background:var(--ok);color:#fff;transition:opacity .12s;}
+.btn-ok:hover{opacity:.85;}
+.btn-outline-ok{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:6px;cursor:pointer;border:1px solid var(--ok-b);background:transparent;color:var(--ok);transition:all .12s;}
+.btn-outline-ok:hover{background:var(--ok);color:#fff;}
+
+/* META ROW */
+.meta-row{display:flex;gap:1.25rem;margin-top:10px;flex-wrap:wrap;}
+.meta{font-size:12px;color:var(--text-dim);font-style:italic;}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:1.5rem;background:var(--surface);border:1px solid var(--gold);color:var(--gold);border-radius:7px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.08em;box-shadow:0 4px 20px rgba(196,57,107,.15);padding:11px 18px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:100;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+@keyframes flicker{0%{opacity:.85;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .35s ease both;}
 </style>
 </head>
 <body>
@@ -185,125 +180,55 @@ textarea::placeholder { color:var(--text-dim); font-style:italic; }
     <div class="header-flame">🕯️</div>
     <div>
       <div class="header-title">Bolhas de Luz · Transcrição de Sessão</div>
-      <div class="header-sub">9 provedores de IA · português · terreiro</div>
+      <div class="header-sub">Deepgram Nova-2 · minutagem · recorte de trechos</div>
     </div>
   </div>
 </header>
 
 <div class="page">
 
+  <!-- PROVEDOR -->
   <div class="card">
     <div class="card-body">
-      <div class="card-label">Escolhe o provedor de IA</div>
+      <div class="card-label">Provedor de IA</div>
 
-      <!-- GRATUITOS -->
-      <div class="section-head"><span class="dot-free"></span> Gratuitos / Free tier</div>
+      <div class="section-head"><span class="dot-free"></span> Gratuito / Recomendado</div>
       <div class="provider-grid">
-
-        <button class="provider-btn" data-prov="assemblyai">
-          <div class="prov-check">✓</div>
-          <div class="prov-name">AssemblyAI</div>
-          <div class="prov-desc">Melhor pra ruído. Word boost com peso alto pro vocabulário do terreiro.</div>
-          <span class="prov-tag tag-free">Free tier</span><br/>
-          <a class="prov-link" href="https://www.assemblyai.com/dashboard/signup" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
-        </button>
-
-        <button class="provider-btn" data-prov="groq">
-          <div class="prov-check">✓</div>
-          <div class="prov-name">Groq · Whisper</div>
-          <div class="prov-desc">Whisper large-v3 ultra-rápido. Limite diário generoso, sem cartão.</div>
-          <span class="prov-tag tag-free">Free tier</span><br/>
-          <a class="prov-link" href="https://console.groq.com/keys" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
-        </button>
-
-        <button class="provider-btn" data-prov="gladia">
-          <div class="prov-check">✓</div>
-          <div class="prov-name">Gladia</div>
-          <div class="prov-desc">100+ idiomas, áudio conversacional. 10 horas grátis por mês, renova.</div>
-          <span class="prov-tag tag-free">10h/mês grátis</span><br/>
-          <a class="prov-link" href="https://app.gladia.io/auth/signup" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
-        </button>
-
-      </div>
-
-      <!-- CRÉDITOS -->
-      <div class="section-head" style="margin-top:16px"><span class="dot-free" style="background:#8c6a00"></span> Créditos de teste grátis</div>
-      <div class="provider-grid">
-
-        <button class="provider-btn" data-prov="openai">
-          <div class="prov-check">✓</div>
-          <div class="prov-name">OpenAI Whisper</div>
-          <div class="prov-desc">Whisper-1 clássico. Prompt de contexto ajuda no vocabulário específico.</div>
-          <span class="prov-tag tag-credits">Créditos grátis</span><br/>
-          <a class="prov-link" href="https://platform.openai.com/signup" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
-        </button>
-
-        <button class="provider-btn" data-prov="deepgram">
+        <button class="provider-btn selected" data-prov="deepgram">
           <div class="prov-check">✓</div>
           <div class="prov-name">Deepgram Nova-2</div>
-          <div class="prov-desc">Modelo próprio, muito rápido, bom em áudio conversacional com ruído.</div>
+          <div class="prov-desc">Melhor resultado nos testes. Retorna timestamps por palavra — essencial pro player.</div>
           <span class="prov-tag tag-credits">$200 créditos</span><br/>
           <a class="prov-link" href="https://console.deepgram.com/signup" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
         </button>
-
-      </div>
-
-      <!-- PAGOS -->
-      <div class="section-head" style="margin-top:16px"><span class="dot-paid"></span> Pagos — melhor qualidade</div>
-      <div class="provider-grid">
-
+        <button class="provider-btn" data-prov="assemblyai">
+          <div class="prov-check">✓</div>
+          <div class="prov-name">AssemblyAI</div>
+          <div class="prov-desc">Também retorna timestamps. Word boost pra vocabulário do terreiro.</div>
+          <span class="prov-tag tag-free">Free tier</span><br/>
+          <a class="prov-link" href="https://www.assemblyai.com/dashboard/signup" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
+        </button>
         <button class="provider-btn" data-prov="elevenlabs">
           <div class="prov-check">✓</div>
           <div class="prov-name">ElevenLabs Scribe</div>
-          <div class="prov-desc">96.7% accuracy, 90+ idiomas, keyterm boost até 1000 termos. Top de linha.</div>
+          <div class="prov-desc">96.7% accuracy, 90+ idiomas, keyterm boost. Top de qualidade.</div>
           <span class="prov-tag tag-paid">~$0,22–0,48/h</span><br/>
           <a class="prov-link" href="https://elevenlabs.io/app/sign-up" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
         </button>
-
-        <button class="provider-btn" data-prov="google">
-          <div class="prov-check">✓</div>
-          <div class="prov-name">Google Cloud Speech</div>
-          <div class="prov-desc">O mais maduro. Português BR nativo excelente. 60min grátis/mês depois paga.</div>
-          <span class="prov-tag tag-paid">$0,016/min</span><br/>
-          <a class="prov-link" href="https://console.cloud.google.com/" target="_blank" onclick="event.stopPropagation()">↗ Console GCP</a>
-        </button>
-
-        <button class="provider-btn" data-prov="azure">
-          <div class="prov-check">✓</div>
-          <div class="prov-name">Azure AI Speech</div>
-          <div class="prov-desc">Enterprise Microsoft, PT-BR nativo, custom vocabulary, 5h grátis/mês.</div>
-          <span class="prov-tag tag-paid">$1/hora</span><br/>
-          <a class="prov-link" href="https://portal.azure.com/" target="_blank" onclick="event.stopPropagation()">↗ Portal Azure</a>
-        </button>
-
-        <button class="provider-btn" data-prov="revai">
-          <div class="prov-check">✓</div>
-          <div class="prov-name">Rev.ai</div>
-          <div class="prov-desc">Mais barato por minuto do mercado. Opção humana disponível pra 99% accuracy.</div>
-          <span class="prov-tag tag-paid">$0,002/min</span><br/>
-          <a class="prov-link" href="https://www.rev.ai/auth/signup" target="_blank" onclick="event.stopPropagation()">↗ Criar conta</a>
-        </button>
-
       </div>
 
-      <!-- CHAVE DINÂMICA -->
-      <div class="key-wrap" id="keyWrap">
+      <div class="key-wrap visible" id="keyWrap">
         <div class="api-row">
-          <input type="password" id="apiKey" placeholder="" />
+          <input type="password" id="apiKey" placeholder="Cole sua chave Deepgram…"/>
         </div>
-        <div class="extra-row" id="extraRow" style="display:none">
-          <span class="extra-label" id="extraLabel"></span>
-          <input type="text" id="extraKey" placeholder="" />
-        </div>
-        <p class="api-hint" id="apiHint"></p>
+        <p class="api-hint" id="apiHint">console.deepgram.com → Settings → API Keys · $200 créditos no cadastro</p>
       </div>
-
     </div>
   </div>
 
-  <!-- DROP ZONE -->
+  <!-- DROP -->
   <div class="drop-zone" id="dropZone">
-    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.webm,.mp4,.aac" />
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.webm,.mp4,.aac"/>
     <div class="drop-icon">🎙️</div>
     <div class="drop-text">Arrasta o áudio da sessão</div>
     <div class="drop-sub">MP3, WAV, M4A, OGG, FLAC, WEBM · qualquer tamanho</div>
@@ -328,7 +253,6 @@ textarea::placeholder { color:var(--text-dim); font-style:italic; }
   </div>
 
   <div class="alert alert-danger" id="errorBox"></div>
-  <div class="alert alert-info"   id="infoBox"></div>
 
   <button class="btn-primary" id="btnTranscribe" disabled>Transcrever Sessão</button>
 
@@ -337,327 +261,478 @@ textarea::placeholder { color:var(--text-dim); font-style:italic; }
   </div>
   <div class="status" id="statusMsg"></div>
 
-  <div class="result-section fade-in" id="resultSection">
-    <hr class="divider" />
-    <div class="result-header">
-      <span class="result-label">Transcrição</span>
-      <div class="result-actions">
-        <button class="btn-sm" id="btnCopy">Copiar</button>
-        <button class="btn-sm" id="btnDownload">Baixar .txt</button>
+  <!-- ═══ PLAYER + TRANSCRIPT ═══ -->
+  <div class="player-section fade-in" id="playerSection">
+
+    <!-- PLAYER -->
+    <div class="player-card">
+      <div class="player-top">
+        <button class="btn-play" id="btnPlay">
+          <span class="play-icon">▶</span>
+          <span class="pause-icon">⏸</span>
+        </button>
+        <div class="player-info">
+          <div class="player-filename" id="playerFilename"></div>
+          <div class="player-time" id="playerTime">0:00 / 0:00</div>
+        </div>
+      </div>
+      <div class="progress-audio-wrap" id="audioProgressWrap">
+        <div class="progress-audio-fill" id="audioProgressFill"></div>
+        <div class="progress-audio-thumb" id="audioProgressThumb"></div>
       </div>
     </div>
-    <div class="result-box" id="resultBox"></div>
-    <div class="meta-row">
-      <span class="meta" id="metaDuration"></span>
-      <span class="meta" id="metaWords"></span>
-      <span class="meta" id="metaProv"></span>
+
+    <!-- TRANSCRIPT -->
+    <div class="card">
+      <div class="card-body">
+        <div class="transcript-header">
+          <span class="transcript-label" id="transcriptLabel">Transcrição</span>
+          <div class="transcript-actions">
+            <button class="btn-sm" id="btnSelMode">✂ Selecionar trecho</button>
+            <button class="btn-sm" id="btnCopyAll">Copiar tudo</button>
+            <button class="btn-sm" id="btnDownloadTxt">Baixar .txt</button>
+            <button class="btn-sm" id="btnDownloadSrt">Baixar .srt</button>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Buscar na transcrição…"/>
+          <span class="search-count" id="searchCount"></span>
+        </div>
+
+        <div class="transcript-box" id="transcriptBox"></div>
+
+        <div class="meta-row">
+          <span class="meta" id="metaDuration"></span>
+          <span class="meta" id="metaWords"></span>
+          <span class="meta" id="metaProv"></span>
+        </div>
+
+        <!-- SELEÇÃO -->
+        <div class="selection-panel" id="selectionPanel">
+          <div class="sel-label">Trecho selecionado</div>
+          <div class="sel-text" id="selText"></div>
+          <div class="sel-meta" id="selMeta"></div>
+          <div class="sel-actions">
+            <button class="btn-ok" id="btnCopySel">Copiar legenda</button>
+            <button class="btn-outline-ok" id="btnPlaySel">▶ Ouvir trecho</button>
+            <button class="btn-outline-ok" id="btnClearSel">Limpar seleção</button>
+          </div>
+        </div>
+
+      </div>
     </div>
   </div>
 
 </div>
 <div class="toast" id="toast"></div>
+<audio id="audioEl" preload="auto"></audio>
 
 <script>
-const VOCAB = {
-  umbanda:   'Umbanda, terreiro, gira, sessão, incorporação, desenvolvimento, médium, Aruanda, ponto cantado, firmeza, defumação, pemba, quartinha, Mojubá',
-  quimbanda: 'Quimbanda, Exu, Pombagira, Kalunga, encruzilhada, Exu Mirim, Tranca Ruas, Maria Padilha, Sete Encruzilhadas',
-  exus:      'Exu Caveira, Exu das Almas, Maria Padilha, Dama da Noite, Rosa Caveira, Cigana, Exu Veludo, Marabô, Pomba Gira',
-  preto:     'Preto Velho, Pai José, Vovó Maria Conga, Pai Joaquim, Caboclo, Jurema, Boiadeiro, Marinheiro, Baiano',
-  orixas:    'Orixá, Oxossi, Ogum, Xangô, Iemanjá, Oxum, Oxalá, Iansã, Nanã, Omulu, Ossanin, Logunedé',
-  pontos:    'ponto cantado, ponto de Exu, ponto de Pombagira, saravá, Laroyê, salve, firmeza na gira',
-  yoruba:    'Laroyê, Saravá, Mojubá, Axé, Kalunga, Pemba, Aruanda, Orixá, irmão da esquerda, irmão da direita, Okê Arô'
+const VOCAB={
+  umbanda:'Umbanda,terreiro,gira,sessão,incorporação,desenvolvimento,médium,Aruanda,ponto cantado,firmeza,defumação,pemba,quartinha,Mojubá',
+  quimbanda:'Quimbanda,Exu,Pombagira,Kalunga,encruzilhada,Exu Mirim,Tranca Ruas,Maria Padilha,Sete Encruzilhadas',
+  exus:'Exu Caveira,Exu das Almas,Maria Padilha,Dama da Noite,Rosa Caveira,Cigana,Exu Veludo,Marabô,Pomba Gira',
+  preto:'Preto Velho,Pai José,Vovó Maria Conga,Pai Joaquim,Caboclo,Jurema,Boiadeiro,Marinheiro,Baiano',
+  orixas:'Orixá,Oxossi,Ogum,Xangô,Iemanjá,Oxum,Oxalá,Iansã,Nanã,Omulu,Ossanin,Logunedé',
+  pontos:'ponto cantado,ponto de Exu,ponto de Pombagira,saravá,Laroyê,salve,firmeza na gira',
+  yoruba:'Laroyê,Saravá,Mojubá,Axé,Kalunga,Pemba,Aruanda,Orixá,irmão da esquerda,irmão da direita,Okê Arô'
 };
 
-const PROVIDERS = {
-  assemblyai: { label:'AssemblyAI',        ph:'Cole sua chave AssemblyAI…',       hint:'assemblyai.com → Dashboard → API Keys', extra:null },
-  groq:       { label:'Groq · Whisper',    ph:'gsk_…',                             hint:'console.groq.com → API Keys → Create API Key', extra:null },
-  gladia:     { label:'Gladia',            ph:'Cole sua chave Gladia…',            hint:'app.gladia.io → Settings → API Keys · 10h grátis/mês', extra:null },
-  openai:     { label:'OpenAI Whisper',    ph:'sk-proj-… ou sk-…',                hint:'platform.openai.com → API Keys → Create new secret key', extra:null },
-  deepgram:   { label:'Deepgram Nova-2',   ph:'Cole sua chave Deepgram…',          hint:'console.deepgram.com → Settings → API Keys · $200 créditos no cadastro', extra:null },
-  elevenlabs: { label:'ElevenLabs Scribe', ph:'Cole sua chave ElevenLabs…',        hint:'elevenlabs.io → Profile → API Keys', extra:null },
-  google:     { label:'Google Cloud',      ph:'Cole sua API Key do Google Cloud…', hint:'console.cloud.google.com → APIs → Speech-to-Text → Credentials → Create API Key', extra:{label:'Language (ex: pt-BR)', ph:'pt-BR'} },
-  azure:      { label:'Azure AI Speech',   ph:'Cole sua chave do Azure…',          hint:'portal.azure.com → Speech Services → Keys and Endpoint', extra:{label:'Região Azure (ex: brazilsouth)', ph:'brazilsouth'} },
-  revai:      { label:'Rev.ai',            ph:'Cole sua chave Rev.ai…',            hint:'rev.ai → Settings → API Keys → Generate Key · $0,002/min', extra:null },
+const PROVIDERS={
+  deepgram:{label:'Deepgram Nova-2',ph:'Cole sua chave Deepgram…',hint:'console.deepgram.com → Settings → API Keys · $200 créditos no cadastro'},
+  assemblyai:{label:'AssemblyAI',ph:'Cole sua chave AssemblyAI…',hint:'assemblyai.com → Dashboard → API Keys'},
+  elevenlabs:{label:'ElevenLabs Scribe',ph:'Cole sua chave ElevenLabs…',hint:'elevenlabs.io → Profile → API Keys'}
 };
 
-let selectedProv = null, selectedFile = null, transcriptionText = '';
-const $ = id => document.getElementById(id);
+let selectedProv='deepgram', selectedFile=null;
+let wordsData=[], fullText='', audioDuration=0;
+let selStart=null, selEnd=null, selMode=false;
+let searchMatches=[], searchIdx=0;
 
-document.querySelectorAll('.provider-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.provider-btn').forEach(b => b.classList.remove('selected'));
+const $=id=>document.getElementById(id);
+const audio=$('audioEl');
+
+// Provider
+document.querySelectorAll('.provider-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.provider-btn').forEach(b=>b.classList.remove('selected'));
     btn.classList.add('selected');
-    selectedProv = btn.dataset.prov;
-    const p = PROVIDERS[selectedProv];
-    $('apiKey').placeholder = p.ph;
-    $('apiHint').textContent = p.hint;
+    selectedProv=btn.dataset.prov;
+    const p=PROVIDERS[selectedProv];
+    $('apiKey').placeholder=p.ph;
+    $('apiHint').textContent=p.hint;
     $('keyWrap').classList.add('visible');
-    if (p.extra) {
-      $('extraRow').style.display = 'flex';
-      $('extraLabel').textContent = p.extra.label;
-      $('extraKey').placeholder = p.extra.ph;
-    } else {
-      $('extraRow').style.display = 'none';
-      $('extraKey').value = '';
-    }
-    $('apiKey').focus();
     updateBtn();
   });
 });
 
-$('apiKey').addEventListener('input', updateBtn);
-$('extraKey').addEventListener('input', updateBtn);
+$('apiKey').addEventListener('input',updateBtn);
 
-function setFile(f) {
-  const ext = (f.name.split('.').pop()||'').toLowerCase();
-  if (!['mp3','wav','m4a','ogg','flac','webm','mp4','mpeg','mpga','aac'].includes(ext)) {
-    showError('Formato não reconhecido.'); return;
-  }
-  selectedFile = f;
-  $('fileName').textContent = f.name + ' (' + (f.size/1024/1024).toFixed(1) + ' MB)';
+function setFile(f){
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  if(!['mp3','wav','m4a','ogg','flac','webm','mp4','mpeg','mpga','aac'].includes(ext)){showError('Formato não reconhecido.');return;}
+  selectedFile=f;
+  $('fileName').textContent=f.name+' ('+(f.size/1024/1024).toFixed(1)+' MB)';
   $('dropZone').classList.add('has-file');
-  hideError(); updateBtn();
+  // load audio
+  const url=URL.createObjectURL(f);
+  audio.src=url;
+  $('playerFilename').textContent=f.name;
+  hideError();updateBtn();
 }
-$('fileInput').addEventListener('change', e => { if (e.target.files[0]) setFile(e.target.files[0]); });
-$('dropZone').addEventListener('dragover', e => { e.preventDefault(); $('dropZone').classList.add('dragover'); });
-$('dropZone').addEventListener('dragleave', () => $('dropZone').classList.remove('dragover'));
-$('dropZone').addEventListener('drop', e => {
-  e.preventDefault(); $('dropZone').classList.remove('dragover');
-  if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
-});
+$('fileInput').addEventListener('change',e=>{if(e.target.files[0])setFile(e.target.files[0]);});
+$('dropZone').addEventListener('dragover',e=>{e.preventDefault();$('dropZone').classList.add('dragover');});
+$('dropZone').addEventListener('dragleave',()=>$('dropZone').classList.remove('dragover'));
+$('dropZone').addEventListener('drop',e=>{e.preventDefault();$('dropZone').classList.remove('dragover');if(e.dataTransfer.files[0])setFile(e.dataTransfer.files[0]);});
 
-document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { c.classList.toggle('active'); rebuildCtx(); }));
-function rebuildCtx() {
-  $('contextText').value = Array.from(document.querySelectorAll('.chip.active')).map(c => VOCAB[c.dataset.id]).filter(Boolean).join(', ');
-}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('active');rebuildCtx();}));
+function rebuildCtx(){$('contextText').value=Array.from(document.querySelectorAll('.chip.active')).map(c=>VOCAB[c.dataset.id]).filter(Boolean).join(', ');}
 rebuildCtx();
 
-function updateBtn() {
-  const needExtra = selectedProv && PROVIDERS[selectedProv].extra;
-  const extraOk = !needExtra || $('extraKey').value.trim().length > 0;
-  $('btnTranscribe').disabled = !(selectedProv && selectedFile && $('apiKey').value.trim().length > 8 && extraOk);
-}
-function showError(m) { $('errorBox').innerHTML=m; $('errorBox').style.display='block'; }
-function hideError()  { $('errorBox').style.display='none'; }
-function showInfo(m)  { $('infoBox').innerHTML=m; $('infoBox').style.display='block'; }
-function setProgress(p) { $('progressBar').style.width=p+'%'; }
-function showToast(m) {
-  const t=$('toast'); t.textContent=m; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2400);
-}
-function ctxWords()  { return $('contextText').value.trim().split(',').map(s=>s.trim()).filter(Boolean); }
-function ctxPrompt() {
-  const c=$('contextText').value.trim();
-  return c ? 'Transcrição de sessão espiritual de Umbanda/Quimbanda em português brasileiro. Termos que podem aparecer: '+c+'. Preserve pontos cantados como versos.' : 'Sessão espiritual em português brasileiro.';
-}
+function updateBtn(){$('btnTranscribe').disabled=!(selectedProv&&selectedFile&&$('apiKey').value.trim().length>8);}
+function showError(m){$('errorBox').innerHTML=m;$('errorBox').style.display='block';}
+function hideError(){$('errorBox').style.display='none';}
+function setProgress(p){$('progressBar').style.width=p+'%';}
+function showToast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+function fmtTime(s){const m=Math.floor(s/60);const sec=Math.floor(s%60);return m+':'+(sec<10?'0':'')+sec;}
 
-$('btnTranscribe').addEventListener('click', async () => {
+// ── TRANSCRIBE ──
+$('btnTranscribe').addEventListener('click',async()=>{
   const apiKey=$('apiKey').value.trim();
-  if (!apiKey||!selectedFile||!selectedProv) return;
+  if(!apiKey||!selectedFile||!selectedProv)return;
   hideError();
   $('btnTranscribe').disabled=true;
-  $('resultSection').style.display='none';
+  $('playerSection').style.display='none';
   $('progressWrap').style.display='block';
   setProgress(5);
   const t0=Date.now();
-  try { await FLOWS[selectedProv](apiKey,t0); }
-  catch(e) { showError('<strong>Erro:</strong> '+e.message); $('statusMsg').textContent=''; $('progressWrap').style.display='none'; }
-  finally { updateBtn(); }
+  try{
+    if(selectedProv==='deepgram') await flowDeepgram(apiKey,t0);
+    else if(selectedProv==='assemblyai') await flowAssemblyAI(apiKey,t0);
+    else if(selectedProv==='elevenlabs') await flowElevenLabs(apiKey,t0);
+  }catch(e){
+    showError('<strong>Erro:</strong> '+e.message);
+    $('statusMsg').textContent='';
+    $('progressWrap').style.display='none';
+  }finally{updateBtn();}
 });
 
-function finalize(text,t0) {
-  transcriptionText=(text||'').trim();
-  if (!transcriptionText) throw new Error('Transcrição vazia — o áudio pode ser só música ou tambor sem fala.');
+function finalizeWords(words, t0){
+  // words: [{word, start, end}] — start/end em segundos
+  if(!words||!words.length) throw new Error('Nenhuma fala detectada no áudio.');
+  wordsData=words;
+  fullText=words.map(w=>w.word).join(' ');
   setProgress(100);
   const elapsed=((Date.now()-t0)/1000).toFixed(1);
-  const words=transcriptionText.split(/\s+/).filter(Boolean).length;
-  $('resultBox').textContent=transcriptionText;
   $('metaDuration').textContent='processado em '+elapsed+'s';
-  $('metaWords').textContent='~'+words+' palavras';
+  $('metaWords').textContent='~'+words.length+' palavras';
   $('metaProv').textContent=PROVIDERS[selectedProv].label;
-  $('resultSection').style.display='block';
   $('statusMsg').textContent='';
-  showToast('Transcrição concluída ✓');
+  renderTranscript();
+  $('playerSection').style.display='block';
+  $('playerSection').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-async function poll(url, headers, statusFn, t0) {
-  for (let i=0;i<200;i++) {
-    await new Promise(r=>setTimeout(r,3000));
-    const r=await fetch(url,{headers});
-    if (!r.ok) continue;
-    const d=await r.json();
-    const elapsed=(Date.now()-t0)/1000;
-    setProgress(Math.min(45+(elapsed/200)*50,93));
-    $('statusMsg').innerHTML='<span class="spinner"></span> Transcrevendo… '+Math.floor(elapsed)+'s';
-    const res=statusFn(d);
-    if (res===true) return d;
-    if (res===false) throw new Error('Erro do modelo: '+(d.error||d.message||'desconhecido'));
-  }
-  throw new Error('Tempo limite. Tenta um áudio mais curto.');
-}
-
-// ── AssemblyAI ──
-async function flowAssemblyAI(k,t0) {
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando áudio…';
-  setProgress(15);
-  const up=await fetch('https://api.assemblyai.com/v2/upload',{method:'POST',headers:{'Authorization':k,'Content-Type':'application/octet-stream'},body:selectedFile});
-  if (!up.ok){const e=await up.json().catch(()=>({}));if(up.status===401)throw new Error('Chave inválida');throw new Error(e.error||'Erro '+up.status);}
-  const {upload_url}=await up.json(); setProgress(30);
-  $('statusMsg').innerHTML='<span class="spinner"></span> Iniciando…';
-  const words=ctxWords();
-  const body={audio_url:upload_url,language_code:'pt',punctuate:true,format_text:true};
-  if(words.length){body.word_boost=words.slice(0,1000);body.boost_param='high';}
-  const sub=await fetch('https://api.assemblyai.com/v2/transcript',{method:'POST',headers:{'Authorization':k,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if (!sub.ok){const e=await sub.json().catch(()=>({}));throw new Error(e.error||'Erro '+sub.status);}
-  const {id}=await sub.json(); setProgress(45);
-  const d=await poll('https://api.assemblyai.com/v2/transcript/'+id,{'Authorization':k},d=>d.status==='completed'?true:d.status==='error'?false:null,t0);
-  finalize(d.text,t0);
-}
-
-// ── Groq ──
-async function flowGroq(k,t0) {
-  if(selectedFile.size>25*1024*1024) throw new Error('Groq: limite 25MB. Corta o áudio.');
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando para Groq…'; setProgress(20);
-  const fd=new FormData(); fd.append('file',selectedFile,selectedFile.name);
-  fd.append('model','whisper-large-v3'); fd.append('language','pt');
-  fd.append('response_format','json'); fd.append('prompt',ctxPrompt());
-  setProgress(55); $('statusMsg').innerHTML='<span class="spinner"></span> Processando (muito rápido)…';
-  const res=await fetch('https://api.groq.com/openai/v1/audio/transcriptions',{method:'POST',headers:{'Authorization':'Bearer '+k},body:fd});
-  setProgress(90);
-  if(!res.ok){const e=await res.json().catch(()=>({}));if(res.status===401)throw new Error('Chave inválida');if(res.status===429)throw new Error('Limite diário atingido.');throw new Error(e.error?.message||'Erro '+res.status);}
-  finalize((await res.json()).text,t0);
-}
-
-// ── Gladia ──
-async function flowGladia(k,t0) {
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando…'; setProgress(15);
-  const fd=new FormData(); fd.append('audio',selectedFile,selectedFile.name);
-  const up=await fetch('https://api.gladia.io/v2/upload',{method:'POST',headers:{'x-gladia-key':k},body:fd});
-  if(!up.ok){const e=await up.json().catch(()=>({}));if(up.status===401)throw new Error('Chave inválida');throw new Error(e.message||'Erro '+up.status);}
-  const {audio_url}=await up.json(); setProgress(30);
-  $('statusMsg').innerHTML='<span class="spinner"></span> Iniciando…';
-  const words=ctxWords();
-  const body={audio_url,language:'pt',punctuation:true};
-  if(words.length) body.custom_vocabulary=words.slice(0,500);
-  const sub=await fetch('https://api.gladia.io/v2/pre-recorded',{method:'POST',headers:{'x-gladia-key':k,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(!sub.ok){const e=await sub.json().catch(()=>({}));throw new Error(e.message||'Erro '+sub.status);}
-  const {id,result_url}=await sub.json(); setProgress(45);
-  const pollUrl=result_url||('https://api.gladia.io/v2/pre-recorded/'+id);
-  const d=await poll(pollUrl,{'x-gladia-key':k},d=>(d.status==='done'||d.status==='completed')?true:d.status==='error'?false:null,t0);
-  finalize(d?.result?.transcription?.full_transcript||d?.transcription?.full_transcript||'',t0);
-}
-
-// ── OpenAI Whisper ──
-async function flowOpenAI(k,t0) {
-  if(selectedFile.size>25*1024*1024) throw new Error('OpenAI Whisper: limite 25MB.');
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando…'; setProgress(20);
-  const fd=new FormData(); fd.append('file',selectedFile,selectedFile.name);
-  fd.append('model','whisper-1'); fd.append('language','pt');
-  fd.append('response_format','json'); fd.append('prompt',ctxPrompt());
-  setProgress(55); $('statusMsg').innerHTML='<span class="spinner"></span> Processando…';
-  const res=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{'Authorization':'Bearer '+k},body:fd});
-  setProgress(90);
-  if(!res.ok){const e=await res.json().catch(()=>({}));if(res.status===401)throw new Error('Chave inválida');if(res.status===429)throw new Error('Limite atingido.');throw new Error(e.error?.message||'Erro '+res.status);}
-  finalize((await res.json()).text,t0);
-}
-
-// ── Deepgram ──
-async function flowDeepgram(k,t0) {
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando…'; setProgress(20);
-  const words=ctxWords();
-  let url='https://api.deepgram.com/v1/listen?language=pt&punctuate=true&model=nova-2';
-  if(words.length) url+='&keywords='+words.slice(0,200).map(encodeURIComponent).join('&keywords=');
-  setProgress(55); $('statusMsg').innerHTML='<span class="spinner"></span> Processando…';
+// ── DEEPGRAM ──
+async function flowDeepgram(k,t0){
+  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando áudio…';setProgress(20);
+  const ctxWords=$('contextText').value.trim().split(',').map(s=>s.trim()).filter(Boolean);
+  let url='https://api.deepgram.com/v1/listen?language=pt&punctuate=true&model=nova-2&words=true&utterances=false';
+  if(ctxWords.length) url+='&keywords='+ctxWords.slice(0,200).map(encodeURIComponent).join('&keywords=');
+  setProgress(50);$('statusMsg').innerHTML='<span class="spinner"></span> Transcrevendo…';
   const res=await fetch(url,{method:'POST',headers:{'Authorization':'Token '+k,'Content-Type':selectedFile.type||'audio/mpeg'},body:selectedFile});
   setProgress(90);
   if(!res.ok){const e=await res.json().catch(()=>({}));if(res.status===401)throw new Error('Chave inválida');throw new Error(e.err_msg||'Erro '+res.status);}
   const d=await res.json();
-  finalize(d?.results?.channels?.[0]?.alternatives?.[0]?.transcript||'',t0);
+  const raw=d?.results?.channels?.[0]?.alternatives?.[0]?.words||[];
+  if(!raw.length) throw new Error('Nenhuma fala detectada. Tenta um trecho com mais fala direta.');
+  const words=raw.map(w=>({word:w.punctuated_word||w.word,start:w.start,end:w.end}));
+  finalizeWords(words,t0);
 }
 
-// ── ElevenLabs Scribe ──
-async function flowElevenlabs(k,t0) {
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando para Scribe…'; setProgress(20);
-  const fd=new FormData(); fd.append('audio',selectedFile,selectedFile.name);
-  fd.append('model_id','scribe_v1');
-  const words=ctxWords();
-  if(words.length) fd.append('tag_audio_events','false');
-  // keyterm_prompting: up to 1000 terms
-  if(words.length) words.slice(0,1000).forEach(w=>fd.append('keyterm',w));
-  setProgress(55); $('statusMsg').innerHTML='<span class="spinner"></span> Processando (Scribe)…';
+// ── ASSEMBLYAI ──
+async function flowAssemblyAI(k,t0){
+  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando áudio…';setProgress(15);
+  const up=await fetch('https://api.assemblyai.com/v2/upload',{method:'POST',headers:{'Authorization':k,'Content-Type':'application/octet-stream'},body:selectedFile});
+  if(!up.ok){const e=await up.json().catch(()=>({}));if(up.status===401)throw new Error('Chave inválida');throw new Error(e.error||'Erro '+up.status);}
+  const {upload_url}=await up.json();setProgress(30);
+  const ctxWords=$('contextText').value.trim().split(',').map(s=>s.trim()).filter(Boolean);
+  const body={audio_url:upload_url,language_code:'pt',punctuate:true,format_text:true};
+  if(ctxWords.length){body.word_boost=ctxWords.slice(0,1000);body.boost_param='high';}
+  const sub=await fetch('https://api.assemblyai.com/v2/transcript',{method:'POST',headers:{'Authorization':k,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!sub.ok){const e=await sub.json().catch(()=>({}));throw new Error(e.error||'Erro '+sub.status);}
+  const {id}=await sub.json();setProgress(45);
+  for(let i=0;i<200;i++){
+    await new Promise(r=>setTimeout(r,3000));
+    const poll=await fetch('https://api.assemblyai.com/v2/transcript/'+id,{headers:{'Authorization':k}});
+    if(!poll.ok)continue;
+    const d=await poll.json();
+    const elapsed=(Date.now()-t0)/1000;
+    setProgress(Math.min(45+(elapsed/200)*50,93));
+    $('statusMsg').innerHTML='<span class="spinner"></span> Transcrevendo… '+Math.floor(elapsed)+'s';
+    if(d.status==='completed'){
+      const raw=d.words||[];
+      if(!raw.length)throw new Error('Nenhuma fala detectada.');
+      // AssemblyAI: start/end em milissegundos
+      const words=raw.map(w=>({word:w.text,start:w.start/1000,end:w.end/1000}));
+      return finalizeWords(words,t0);
+    }
+    if(d.status==='error')throw new Error('Erro do modelo: '+(d.error||'desconhecido'));
+  }
+  throw new Error('Tempo limite.');
+}
+
+// ── ELEVENLABS ──
+async function flowElevenLabs(k,t0){
+  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando para Scribe…';setProgress(20);
+  const fd=new FormData();fd.append('audio',selectedFile,selectedFile.name);
+  fd.append('model_id','scribe_v1');fd.append('timestamps_granularity','word');
+  const ctxWords=$('contextText').value.trim().split(',').map(s=>s.trim()).filter(Boolean);
+  if(ctxWords.length)ctxWords.slice(0,1000).forEach(w=>fd.append('keyterm',w));
+  setProgress(55);$('statusMsg').innerHTML='<span class="spinner"></span> Processando…';
   const res=await fetch('https://api.elevenlabs.io/v1/speech-to-text',{method:'POST',headers:{'xi-api-key':k},body:fd});
   setProgress(90);
-  if(!res.ok){const e=await res.json().catch(()=>({}));if(res.status===401)throw new Error('Chave inválida — verifica em elevenlabs.io');throw new Error(e.detail||e.message||'Erro '+res.status);}
+  if(!res.ok){const e=await res.json().catch(()=>({}));if(res.status===401)throw new Error('Chave inválida');throw new Error(e.detail||e.message||'Erro '+res.status);}
   const d=await res.json();
-  finalize(d.text||d.transcript||'',t0);
+  const raw=d.words||[];
+  if(!raw.length)throw new Error('Nenhuma fala detectada.');
+  const words=raw.filter(w=>w.type==='word').map(w=>({word:w.text,start:w.start,end:w.end}));
+  finalizeWords(words,t0);
 }
 
-// ── Google Cloud Speech ──
-async function flowGoogle(k,t0) {
-  $('statusMsg').innerHTML='<span class="spinner"></span> Convertendo áudio…'; setProgress(15);
-  // Converte para base64
-  const arrBuf=await selectedFile.arrayBuffer();
-  const b64=btoa(String.fromCharCode(...new Uint8Array(arrBuf)));
-  const lang=$('extraKey').value.trim()||'pt-BR';
-  const words=ctxWords();
-  const body={
-    config:{
-      encoding:'MP3',languageCode:lang,
-      enableAutomaticPunctuation:true,model:'latest_long',
-      useEnhanced:true,
-      speechContexts:words.length?[{phrases:words.slice(0,5000),boost:10}]:[]
-    },
-    audio:{content:b64}
-  };
-  setProgress(40); $('statusMsg').innerHTML='<span class="spinner"></span> Enviando para Google…';
-  const res=await fetch('https://speech.googleapis.com/v1p1beta1/speech:recognize?key='+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  setProgress(90);
-  if(!res.ok){const e=await res.json().catch(()=>({}));if(res.status===400)throw new Error(e.error?.message||'Formato de áudio inválido para Google. Usa WAV ou FLAC para melhor resultado.');if(res.status===403)throw new Error('Chave inválida ou API não habilitada. Ativa Speech-to-Text no console GCP.');throw new Error(e.error?.message||'Erro '+res.status);}
-  const d=await res.json();
-  const text=(d.results||[]).map(r=>r.alternatives?.[0]?.transcript||'').join(' ');
-  finalize(text,t0);
+// ── RENDER TRANSCRIPT ──
+function renderTranscript(){
+  const box=$('transcriptBox');
+  box.innerHTML='';
+  let lastMinute=-1;
+  wordsData.forEach((w,i)=>{
+    const min=Math.floor(w.start/60);
+    if(min!==lastMinute){
+      lastMinute=min;
+      const badge=document.createElement('span');
+      badge.className='ts-badge';
+      badge.textContent=fmtTime(w.start);
+      badge.dataset.time=w.start;
+      badge.addEventListener('click',()=>seekTo(w.start));
+      box.appendChild(badge);
+      box.appendChild(document.createTextNode(' '));
+    }
+    const span=document.createElement('span');
+    span.className='word';
+    span.textContent=w.word+' ';
+    span.dataset.idx=i;
+    span.dataset.start=w.start;
+    span.dataset.end=w.end;
+    span.addEventListener('click',()=>onWordClick(i,span));
+    box.appendChild(span);
+  });
 }
 
-// ── Azure AI Speech ──
-async function flowAzure(k,t0) {
-  const region=($('extraKey').value.trim()||'brazilsouth');
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando para Azure…'; setProgress(20);
-  const url=`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=pt-BR&format=detailed`;
-  const ct=selectedFile.type||'audio/mpeg; codec=mp3';
-  setProgress(55); $('statusMsg').innerHTML='<span class="spinner"></span> Processando…';
-  const res=await fetch(url,{method:'POST',headers:{'Ocp-Apim-Subscription-Key':k,'Content-Type':ct,'Transfer-Encoding':'chunked'},body:selectedFile});
-  setProgress(90);
-  if(!res.ok){const e=await res.json().catch(()=>({}));if(res.status===401)throw new Error('Chave inválida ou região incorreta.');throw new Error(e.message||'Erro Azure '+res.status);}
-  const d=await res.json();
-  finalize(d.DisplayText||d.NBest?.[0]?.Display||'',t0);
+function onWordClick(i,span){
+  if(selMode){
+    handleSelectionClick(i);
+  }else{
+    seekTo(wordsData[i].start);
+  }
 }
 
-// ── Rev.ai ──
-async function flowRevai(k,t0) {
-  $('statusMsg').innerHTML='<span class="spinner"></span> Enviando para Rev.ai…'; setProgress(15);
-  const fd=new FormData(); fd.append('media',selectedFile,selectedFile.name);
-  fd.append('metadata','Sessão Bolhas de Luz');
-  const sub=await fetch('https://api.rev.ai/speechtotext/v1/jobs',{method:'POST',headers:{'Authorization':'Bearer '+k},body:fd});
-  if(!sub.ok){const e=await sub.json().catch(()=>({}));if(sub.status===401)throw new Error('Chave inválida — verifica em rev.ai');throw new Error(e.title||'Erro '+sub.status);}
-  const {id}=await sub.json(); setProgress(40);
-  const d=await poll('https://api.rev.ai/speechtotext/v1/jobs/'+id,{'Authorization':'Bearer '+k},d=>d.status==='transcribed'?true:d.status==='failed'?false:null,t0);
-  // busca transcrição em texto
-  $('statusMsg').innerHTML='<span class="spinner"></span> Baixando transcrição…';
-  const tr=await fetch('https://api.rev.ai/speechtotext/v1/jobs/'+id+'/transcript',{headers:{'Authorization':'Bearer '+k,'Accept':'text/plain'}});
-  if(!tr.ok) throw new Error('Erro ao baixar transcrição Rev.ai');
-  finalize(await tr.text(),t0);
+function seekTo(t){
+  audio.currentTime=t;
+  if(audio.paused)audio.play();
+  updatePlayBtn(true);
 }
 
-const FLOWS={assemblyai:flowAssemblyAI,groq:flowGroq,gladia:flowGladia,openai:flowOpenAI,deepgram:flowDeepgram,elevenlabs:flowElevenlabs,google:flowGoogle,azure:flowAzure,revai:flowRevai};
+// ── PLAYER ──
+$('btnPlay').addEventListener('click',()=>{
+  if(audio.paused){audio.play();updatePlayBtn(true);}
+  else{audio.pause();updatePlayBtn(false);}
+});
 
-$('btnCopy').addEventListener('click',()=>{ navigator.clipboard.writeText(transcriptionText).then(()=>showToast('Texto copiado ✓')); });
-$('btnDownload').addEventListener('click',()=>{
-  const blob=new Blob([transcriptionText],{type:'text/plain;charset=utf-8'});
+function updatePlayBtn(playing){
+  $('btnPlay').querySelector('.play-icon').style.display=playing?'none':'inline';
+  $('btnPlay').querySelector('.pause-icon').style.display=playing?'inline':'none';
+}
+
+audio.addEventListener('ended',()=>updatePlayBtn(false));
+audio.addEventListener('loadedmetadata',()=>{audioDuration=audio.duration;updateTimeDisplay();});
+
+audio.addEventListener('timeupdate',()=>{
+  updateTimeDisplay();
+  highlightActiveWord();
+});
+
+function updateTimeDisplay(){
+  const cur=audio.currentTime||0;
+  const dur=audio.duration||0;
+  $('playerTime').textContent=fmtTime(cur)+' / '+fmtTime(dur);
+  const pct=dur?cur/dur*100:0;
+  $('audioProgressFill').style.width=pct+'%';
+  $('audioProgressThumb').style.left=pct+'%';
+}
+
+// click na barra de progresso
+$('audioProgressWrap').addEventListener('click',e=>{
+  const rect=e.currentTarget.getBoundingClientRect();
+  const pct=(e.clientX-rect.left)/rect.width;
+  audio.currentTime=pct*(audio.duration||0);
+});
+
+let lastActiveIdx=-1;
+function highlightActiveWord(){
+  const t=audio.currentTime;
+  let idx=-1;
+  for(let i=0;i<wordsData.length;i++){
+    if(t>=wordsData[i].start&&t<=wordsData[i].end){idx=i;break;}
+  }
+  if(idx===lastActiveIdx)return;
+  if(lastActiveIdx>=0){
+    const prev=document.querySelector('.word[data-idx="'+lastActiveIdx+'"]');
+    if(prev)prev.classList.remove('active');
+  }
+  if(idx>=0){
+    const el=document.querySelector('.word[data-idx="'+idx+'"]');
+    if(el){
+      el.classList.add('active');
+      // scroll suave pra palavra
+      el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+  }
+  lastActiveIdx=idx;
+}
+
+// ── SELEÇÃO DE TRECHO ──
+$('btnSelMode').addEventListener('click',()=>{
+  selMode=!selMode;
+  $('btnSelMode').classList.toggle('active-mode',selMode);
+  $('btnSelMode').textContent=selMode?'✂ Cancelar seleção':'✂ Selecionar trecho';
+  if(!selMode){clearSelection();}
+  else{showToast('Clica na primeira e última palavra do trecho');}
+});
+
+function handleSelectionClick(i){
+  if(selStart===null){
+    selStart=i;
+    document.querySelector('.word[data-idx="'+i+'"]').classList.add('in-selection');
+    showToast('Agora clica na última palavra do trecho');
+  }else if(selEnd===null&&i>selStart){
+    selEnd=i;
+    paintSelection();
+    showSelectionPanel();
+  }else{
+    clearSelection();
+    selStart=i;
+    document.querySelector('.word[data-idx="'+i+'"]').classList.add('in-selection');
+  }
+}
+
+function paintSelection(){
+  document.querySelectorAll('.word').forEach(el=>{
+    const idx=parseInt(el.dataset.idx);
+    el.classList.toggle('in-selection',idx>=selStart&&idx<=selEnd);
+  });
+}
+
+function clearSelection(){
+  selStart=null;selEnd=null;
+  document.querySelectorAll('.word.in-selection').forEach(el=>el.classList.remove('in-selection'));
+  $('selectionPanel').classList.remove('visible');
+}
+
+function showSelectionPanel(){
+  const words=wordsData.slice(selStart,selEnd+1);
+  const text=words.map(w=>w.word).join(' ');
+  const t1=fmtTime(words[0].start);
+  const t2=fmtTime(words[words.length-1].end);
+  $('selText').textContent=text;
+  $('selMeta').textContent=t1+' → '+t2+' · '+words.length+' palavras';
+  $('selectionPanel').classList.add('visible');
+  $('selectionPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+$('btnCopySel').addEventListener('click',()=>{
+  if(selStart===null)return;
+  const words=wordsData.slice(selStart,selEnd+1);
+  const t1=fmtTime(words[0].start);
+  const t2=fmtTime(words[words.length-1].end);
+  const text='['+t1+' → '+t2+']\n'+words.map(w=>w.word).join(' ');
+  navigator.clipboard.writeText(text).then(()=>showToast('Legenda copiada ✓'));
+});
+
+$('btnPlaySel').addEventListener('click',()=>{
+  if(selStart===null)return;
+  seekTo(wordsData[selStart].start);
+});
+
+$('btnClearSel').addEventListener('click',()=>{
+  clearSelection();
+  selMode=false;
+  $('btnSelMode').classList.remove('active-mode');
+  $('btnSelMode').textContent='✂ Selecionar trecho';
+});
+
+// ── BUSCA ──
+$('searchInput').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.word').forEach(el=>el.classList.remove('highlight'));
+  searchMatches=[];searchIdx=0;
+  if(!q){$('searchCount').textContent='';return;}
+  document.querySelectorAll('.word').forEach(el=>{
+    if(el.textContent.trim().toLowerCase().includes(q)){
+      el.classList.add('highlight');
+      searchMatches.push(el);
+    }
+  });
+  $('searchCount').textContent=searchMatches.length+' resultado'+(searchMatches.length!==1?'s':'');
+  if(searchMatches.length){searchMatches[0].scrollIntoView({behavior:'smooth',block:'nearest'});}
+});
+
+// ── COPY / DOWNLOAD ──
+$('btnCopyAll').addEventListener('click',()=>{
+  navigator.clipboard.writeText(fullText).then(()=>showToast('Texto copiado ✓'));
+});
+
+$('btnDownloadTxt').addEventListener('click',()=>{
+  // Formata com minutagem
+  let out='';
+  let lastMin=-1;
+  wordsData.forEach(w=>{
+    const min=Math.floor(w.start/60);
+    if(min!==lastMin){out+='\n['+fmtTime(w.start)+']\n';lastMin=min;}
+    out+=w.word+' ';
+  });
+  downloadFile(out.trim(),'sessao_transcricao.txt','text/plain');
+});
+
+$('btnDownloadSrt').addEventListener('click',()=>{
+  // Gera SRT — 1 bloco a cada ~8 palavras
+  let srt='';let n=1;
+  for(let i=0;i<wordsData.length;i+=8){
+    const chunk=wordsData.slice(i,i+8);
+    const t1=toSRTtime(chunk[0].start);
+    const t2=toSRTtime(chunk[chunk.length-1].end);
+    srt+=n+'\n'+t1+' --> '+t2+'\n'+chunk.map(w=>w.word).join(' ')+'\n\n';
+    n++;
+  }
+  downloadFile(srt,'sessao_legenda.srt','text/plain');
+});
+
+function toSRTtime(s){
+  const h=Math.floor(s/3600);
+  const m=Math.floor((s%3600)/60);
+  const sec=Math.floor(s%60);
+  const ms=Math.round((s%1)*1000);
+  return pad(h)+':'+pad(m)+':'+pad(sec)+','+String(ms).padStart(3,'0');
+}
+function pad(n){return String(n).padStart(2,'0');}
+
+function downloadFile(content,name,type){
+  const blob=new Blob([content],{type:type+';charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download=(selectedFile?selectedFile.name.replace(/\.[^.]+$/,''):'sessao')+'_transcricao.txt';
+  a.download=name;
   a.click();
-});
+}
 </script>
 </body>
 </html>
